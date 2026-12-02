@@ -32,9 +32,7 @@ from .trip_service import (
 
 # This is kept from the original project to allow the existing synchronous
 # agent functions to call async MCP helpers inside FastAPI.
-import nest_asyncio
 
-nest_asyncio.apply()
 logger = logging.getLogger(__name__)
 
 
@@ -173,7 +171,7 @@ async def home():
 
 
 @app.post("/api/travel")
-async def travel_planner(
+def travel_planner(
     request_data: TravelRequest,
     user: ProtectedUser,
     db: Session = Depends(get_db),
@@ -230,7 +228,7 @@ async def travel_planner(
 
 
 @app.post("/api/travel/approve")
-async def approve_travel_plan(
+def approve_travel_plan(
     request_data: ApprovalRequest,
     user: ProtectedUser,
     db: Session = Depends(get_db),
